@@ -29,6 +29,6 @@ import { JwtStrategy } from './strategies/jwt.strategy';
       }),
     }),
   ],
-  exports: [JwtModule],
+  exports: [TypeOrmModule, JwtModule],
 })
 export class AuthModule {}
