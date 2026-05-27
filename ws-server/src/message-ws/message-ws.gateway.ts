@@ -5,10 +5,12 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
+import { JwtService } from '@nestjs/jwt';
 import { Server, Socket } from 'socket.io';
 
 import { MessageWsService } from './message-ws.service';
 import { NewMessageDto } from './dtos/new-message.dto';
+import { JwtPayload } from '@/auth/interfaces';
 
 @WebSocketGateway({ cors: true }) // Socket
 export class MessageWsGateway
@@ -16,11 +18,23 @@ export class MessageWsGateway
 {
   @WebSocketServer() wss: Server;
 
-  constructor(private readonly messageWsService: MessageWsService) {}
+  constructor(
+    private readonly messageWsService: MessageWsService,
+
+    private readonly jwtService: JwtService,
+  ) {}
 
   handleConnection(client: Socket, ...args: any[]) {
     const token = client.handshake.headers.authentication as string;
-    console.log({ token });
+    let payload: JwtPayload;
+
+    try {
+      payload = this.jwtService.verify(token);
+    } catch (error) {
+      client.disconnect();
+      return;
+    }
+    console.log({ payload });
 
     // console.log('Cliente conectado:', client.id);
     this.messageWsService.registerClient(client);
