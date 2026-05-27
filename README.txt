@@ -49,6 +49,8 @@ MESSAGE WEBSOCKET API (NestJS, Postgress with TypeORM, JWT and WebSocket)
             $ yarn add joi
         + WebSockets
             $ yarn add @nestjs/websockets @nestjs/platform-socket.io
+        + Socket.io
+            $ yarn add socket.io
 
     - Eliminar dependencias
         + Pritter, Eslint-Config-Prettier Eslint-Plugin-Prettier (OPTIONAL)

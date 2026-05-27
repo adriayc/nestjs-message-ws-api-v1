@@ -1,7 +1,23 @@
-import { WebSocketGateway } from '@nestjs/websockets';
+import {
+  OnGatewayConnection,
+  OnGatewayDisconnect,
+  WebSocketGateway,
+} from '@nestjs/websockets';
+import { Socket } from 'socket.io';
+
 import { MessageWsService } from './message-ws.service';
 
 @WebSocketGateway({ cors: true }) // Socket
-export class MessageWsGateway {
+export class MessageWsGateway
+  implements OnGatewayConnection, OnGatewayDisconnect
+{
   constructor(private readonly messageWsService: MessageWsService) {}
+
+  handleConnection(client: Socket, ...args: any[]) {
+    console.log('Cliente conectado:', client.id);
+  }
+
+  handleDisconnect(client: Socket) {
+    console.log('Cliente desconectado:', client.id);
+  }
 }
