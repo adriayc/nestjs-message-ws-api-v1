@@ -2,8 +2,9 @@ import {
   OnGatewayConnection,
   OnGatewayDisconnect,
   WebSocketGateway,
+  WebSocketServer,
 } from '@nestjs/websockets';
-import { Socket } from 'socket.io';
+import { Server, Socket } from 'socket.io';
 
 import { MessageWsService } from './message-ws.service';
 
@@ -11,19 +12,29 @@ import { MessageWsService } from './message-ws.service';
 export class MessageWsGateway
   implements OnGatewayConnection, OnGatewayDisconnect
 {
+  @WebSocketServer() wss: Server;
+
   constructor(private readonly messageWsService: MessageWsService) {}
 
   handleConnection(client: Socket, ...args: any[]) {
     // console.log('Cliente conectado:', client.id);
     this.messageWsService.registerClient(client);
 
-    console.log({ connectados: this.messageWsService.getConnectedClients() });
+    // Emitir un mensaje desde el server
+    this.wss.emit(
+      'client-updated',
+      this.messageWsService.getConnectedClients(),
+    );
   }
 
   handleDisconnect(client: Socket) {
     // console.log('Cliente desconectado:', client.id);
     this.messageWsService.removeClient(client.id);
 
-    console.log({ connectados: this.messageWsService.getConnectedClients() });
+    // Emitir un mensaje desde el server
+    this.wss.emit(
+      'client-updated',
+      this.messageWsService.getConnectedClients(),
+    );
   }
 }
