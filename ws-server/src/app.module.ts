@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { AuthModule } from './auth/auth.module';
 import { JoiValidationSchema } from './config/joi.validation';
+import { MessageWsModule } from './message-ws/message-ws.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { JoiValidationSchema } from './config/joi.validation';
       synchronize: true, // Set to false in prodcution
     }),
     AuthModule,
+    MessageWsModule,
   ],
 })
 export class AppModule {}

@@ -47,6 +47,8 @@ MESSAGE WEBSOCKET API (NestJS, Postgress with TypeORM, JWT and WebSocket)
             $ yarn add @nestjs/jwt passport-jwt
         + Joi (Validation Schema)
             $ yarn add joi
+        + WebSockets
+            $ yarn add @nestjs/websockets @nestjs/platform-socket.io
 
     - Eliminar dependencias
         + Pritter, Eslint-Config-Prettier Eslint-Plugin-Prettier (OPTIONAL)
@@ -61,6 +63,10 @@ MESSAGE WEBSOCKET API (NestJS, Postgress with TypeORM, JWT and WebSocket)
             $ nest g gu auth/guards/userRole --no-spec --flat
         + Crear un nuevo decorator (sin archivos de test y no genera un folder)
             $ nest g d auth/decorators/roleProtected --no-spec --flat
+        + Crear un nuevo resource (sin archivo de test)
+            $ nest g res messageWs --no-spec
+                > ? What transport layer do you use? WebSockets
+                > ? Would you like to generate CRUD entry points? (Y/n) n
 
     - TablePlus
         + Create new connection for Postgres DB (Click '+' | New Connection)
@@ -99,3 +105,6 @@ MESSAGE WEBSOCKET API (NestJS, Postgress with TypeORM, JWT and WebSocket)
               - Logout User
                   > DELETE: http://localhost:3000/api/auth/logut                                  Click "Send"
                       > Auth > Type: {{BEARER_TOKEN}}
+          * Message WS (Click "..." > Add folder > Name: "MessageWS")
+              - Response Socket.io
+                  > DELETE: http://localhost:3000/socket.io/socket.io.js                          Click "Send"
