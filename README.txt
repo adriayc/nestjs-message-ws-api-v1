@@ -110,3 +110,22 @@ MESSAGE WEBSOCKET API (NestJS, Postgress with TypeORM, JWT and WebSocket)
           * Message WS (Click "..." > Add folder > Name: "MessageWS")
               - Response Socket.io
                   > DELETE: http://localhost:3000/socket.io/socket.io.js                          Click "Send"
+
+
+* Inicializar la app (FrontEnd)
+  - Crear la app (VITE)
+      $ yarn create vite
+        > Project name: ws-client
+        > Select a framework: Vanilla
+        > Select a variant: TypeScript
+        > Install with yarn and start now? Yes
+
+      $ cd ws-client
+      $ yarn        // Install dependencies
+      $ yarn dev    // Run app
+
+      Open browse:
+        URL: http://localhost:5173/
+  - Instalar dependencias
+      + Socket.io client
+          $ yarn add socket.io-client
