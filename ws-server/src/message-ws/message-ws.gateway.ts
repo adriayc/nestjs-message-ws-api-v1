@@ -19,6 +19,9 @@ export class MessageWsGateway
   constructor(private readonly messageWsService: MessageWsService) {}
 
   handleConnection(client: Socket, ...args: any[]) {
+    const token = client.handshake.headers.authentication as string;
+    console.log({ token });
+
     // console.log('Cliente conectado:', client.id);
     this.messageWsService.registerClient(client);
 
