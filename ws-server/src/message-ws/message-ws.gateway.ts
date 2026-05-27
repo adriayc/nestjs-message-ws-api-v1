@@ -1,12 +1,14 @@
 import {
   OnGatewayConnection,
   OnGatewayDisconnect,
+  SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 
 import { MessageWsService } from './message-ws.service';
+import { NewMessageDto } from './dtos/new-message.dto';
 
 @WebSocketGateway({ cors: true }) // Socket
 export class MessageWsGateway
@@ -36,5 +38,11 @@ export class MessageWsGateway
       'client-updated',
       this.messageWsService.getConnectedClients(),
     );
+  }
+
+  @SubscribeMessage('message-from-client')
+  // handleMessageFromClient() {}
+  onMessageFromClient(client: Socket, payload: NewMessageDto) {
+    console.log(client.id, payload);
   }
 }

@@ -12,6 +12,9 @@ export const connectToServer = () => {
 const addListeners = (socket: Socket) => {
   const serverStatusLabel = document.querySelector("#server-status")!;
   const clientUl = document.querySelector("#clients-ul")!;
+  const messageForm = document.querySelector<HTMLFormElement>("#message-form")!;
+  const messageiInput =
+    document.querySelector<HTMLInputElement>("#message-input")!;
 
   // on - escuchar info del server
   socket.on("connect", () => {
@@ -35,5 +38,20 @@ const addListeners = (socket: Socket) => {
     });
 
     clientUl.innerHTML = clientHtml;
+  });
+
+  messageForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (messageiInput.value.trim().length <= 0) return;
+
+    // console.log({ id: "YO!", message: messageiInput.value });
+    // Emitir info desde el client al server
+    socket.emit("message-from-client", {
+      id: "YO!",
+      message: messageiInput.value,
+    });
+
+    // Limpiar el valor del input
+    messageiInput.value = "";
   });
 };
