@@ -43,6 +43,22 @@ export class MessageWsGateway
   @SubscribeMessage('message-from-client')
   // handleMessageFromClient() {}
   onMessageFromClient(client: Socket, payload: NewMessageDto) {
-    console.log(client.id, payload);
+    // Emitir info del server al client (solo al cliente)
+    // client.emit('message-from-server', {
+    //   fullName: 'Soy yo!',
+    //   message: payload.message || 'no-message!!!',
+    // });
+
+    // Emitir info del server al client (a todos menos al cliente)
+    // client.broadcast.emit('message-from-server', {
+    //   fullName: 'Soy you!',
+    //   message: payload.message || 'no-message!!!',
+    // });
+
+    // Emitir info del server al client (a TODOS!!!)
+    this.wss.emit('message-from-server', {
+      fullName: 'Soy yo!',
+      message: payload.message || 'no-message!!!',
+    });
   }
 }

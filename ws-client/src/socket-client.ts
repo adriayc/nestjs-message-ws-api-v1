@@ -16,6 +16,8 @@ const addListeners = (socket: Socket) => {
   const messageiInput =
     document.querySelector<HTMLInputElement>("#message-input")!;
 
+  const messagesUl = document.querySelector<HTMLUListElement>("#messages-ul")!;
+
   // on - escuchar info del server
   socket.on("connect", () => {
     // console.log("connected");
@@ -54,4 +56,19 @@ const addListeners = (socket: Socket) => {
     // Limpiar el valor del input
     messageiInput.value = "";
   });
+
+  // Escuchar el evento
+  socket.on(
+    "message-from-server",
+    (payload: { fullName: string; message: string }) => {
+      // console.log(payload);
+      const newMessage = `
+        <strong>${payload.fullName}</strong>
+        <span>${payload.message}</span>
+      `;
+      const li = document.createElement("li");
+      li.innerHTML = newMessage;
+      messagesUl.append(li);
+    },
+  );
 };
